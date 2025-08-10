@@ -99,10 +99,6 @@ Development
 - Test: pytest with pytest-cov
 - CI: GitHub Actions (tests, coverage upload)
 
-Publishing
-----------
-This repository is configured for standard Python packaging with `pyproject.toml`. A GitHub Actions workflow is included for running tests on pushes and pull requests. For PyPI publishing, set `PYPI_API_TOKEN` and add a publish workflow (optional).
-
 License
 -------
 Apache License 2.0. See `LICENSE`.
