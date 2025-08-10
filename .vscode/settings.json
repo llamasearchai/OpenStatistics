@@ -1,0 +1,29 @@
+{
+  "cSpell.words": [
+    "Datasette",
+    "openstatistics",
+    "sqlite",
+    "sqlite3",
+    "uvicorn",
+    "llm",
+    "OpenAI",
+    "uv",
+    "tox",
+    "hatchling",
+    "pyproject",
+    "pytest",
+    "mypy",
+    "FastAPI",
+    "Datasets",
+    "Uvicorn"
+  ],
+  "cSpell.ignorePaths": [
+    "**/node_modules/**",
+    "**/.git/**",
+    "**/.venv/**",
+    "**/build/**",
+    "**/dist/**"
+  ]
+}
+
+

@@ -1,0 +1,84 @@
+[build-system]
+requires = ["hatchling>=1.22"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openstatistics"
+version = "0.1.0"
+description = "OpenStatistics: lightweight, dependency-minimal statistics and experiment analysis with optional API and LLM integration"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Nik Jois", email = "nikjois@llamasearch.ai" }
+]
+keywords = ["statistics", "A/B testing", "evaluation", "FastAPI", "LLM"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: Apache Software License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Information Analysis"
+]
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.23"]
+viz = ["matplotlib>=3.5", "seaborn>=0.12"]
+openai = ["openai>=1.30"]
+llm = ["llm>=0.12"]
+datasette = ["datasette>=0.64", "sqlite-utils>=3.36"]
+devtools = ["tox>=4.0", "hatchling>=1.22", "uv>=0.4"]
+dev = [
+  "pytest>=7.0",
+  "pytest-cov>=4.0",
+  "httpx>=0.24",
+  "ruff>=0.5",
+  "mypy>=1.7",
+]
+
+[project.scripts]
+openstats = "openstatistics.cli.main:main"
+
+[tool.hatch.build]
+include = [
+  "openstatistics/**",
+  "README.md",
+  "LICENSE",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q --disable-warnings --cov=openstatistics.core --cov=openstatistics.data --cov=openstatistics.experiments --cov=openstatistics.ml_evaluation --cov=openstatistics.monitoring --cov=openstatistics.utils --cov=openstatistics.visualization --cov=openstatistics.cli --cov=openstatistics.integrations --cov=openstatistics.ui --cov-report=term-missing:skip-covered --cov-fail-under=100"
+testpaths = ["openstatistics/tests"]
+
+[tool.coverage.run]
+branch = false
+source = ["openstatistics"]
+omit = [
+  "openstatistics/ui/static/*",
+  "openstatistics/ui/templates/*",
+  "openstatistics/ui/web_app.py",
+  "*/tests/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "if __name__ == '__main__':",
+  "if TYPE_CHECKING:",
+]
+omit = ["*/tests/*"]
+include = [
+  "openstatistics/openstatistics/**",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_unused_ignores = true
+warn_return_any = true
+warn_unreachable = false

@@ -1,0 +1,27 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "Datasette",
+    "openstatistics",
+    "sqliteutils",
+    "sqlite",
+    "uvicorn",
+    "OpenAI",
+    "pytest",
+    "hatchling",
+    "tox",
+    "uv",
+    "FastAPI"
+  ],
+  "ignorePaths": [
+    "**/.git/**",
+    "**/.venv/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/*.lock"
+  ]
+}
+
+

@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  api:
+    build: .
+    image: openstatistics-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENSTATS_DEBUG=0
+    command: ["uvicorn", "openstatistics.ui.web_app:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  datasette:
+    image: datasetteproject/datasette:latest
+    command: ["datasette", "--memory", "--setting", "sql_time_limit_ms", "5000"]
+    ports:
+      - "8080:8001"
+
+
